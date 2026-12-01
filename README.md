@@ -266,3 +266,7 @@ En la práctica de Git le das al instructor tu usuario de GitHub y la URL de tu 
 - Libro de trabajo, módulo 2 (te lo entrega el instructor, impreso o digital): pasos detallados y ficha de repaso de Java (JDK, JRE y JVM)
 - [`lista-verificacion-entorno.md`](lista-verificacion-entorno.md): también resume JDK, JRE y JVM
 - Diapositivas del módulo 2 (las proyecta el instructor; te las entrega al final del taller)
+
+## Repositorio del participante
+
+Consulta el proyecto en [Vita2912/taller-java](https://github.com/Vita2912/taller-java).
