@@ -4,18 +4,25 @@ import java.math.BigDecimal;
 
 public class Cuenta {
 
+    private final String numero;
+    private final String titular;
+    private final BigDecimal saldo;
+
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
+        this.numero = numero;
+        this.titular = titular;
+        this.saldo = saldoInicial;
     }
 
     public String getNumero() {
-        return null;
+        return numero;
     }
 
     public String getTitular() {
-        return null;
+        return titular;
     }
 
     public BigDecimal getSaldo() {
-        return null;
+        return saldo;
     }
 }
