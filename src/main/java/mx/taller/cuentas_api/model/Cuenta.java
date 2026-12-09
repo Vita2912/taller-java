@@ -2,6 +2,7 @@ package mx.taller.cuentas_api.model;
 
 import java.math.BigDecimal;
 import mx.taller.cuentas_api.enums.EstatusCuenta;
+import mx.taller.cuentas_api.exception.CuentaBloqueadaException;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
@@ -28,6 +29,9 @@ public class Cuenta {
     }
 
     public void abonar(BigDecimal monto) {
+        if (this.estatus == EstatusCuenta.BLOQUEADA) {
+            throw new CuentaBloqueadaException("La cuenta está bloqueada y no acepta abonos");
+        }
         if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
             throw new MontoInvalidoException("El monto debe ser mayor que cero");
         }
