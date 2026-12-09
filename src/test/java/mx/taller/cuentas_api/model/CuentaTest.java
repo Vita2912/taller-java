@@ -105,4 +105,12 @@ class CuentaTest {
         cuenta.bloquear();
         assertEquals(EstatusCuenta.BLOQUEADA, cuenta.getEstatus());
     }
+
+    @Test
+    @DisplayName("Ciclo 11: desbloquear() devuelve la cuenta a ACTIVA")
+    void desbloquearDevuelveCuentaActiva() {
+        cuenta.bloquear();
+        cuenta.desbloquear();
+        assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
+    }
 }

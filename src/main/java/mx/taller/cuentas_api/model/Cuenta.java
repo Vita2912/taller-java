@@ -48,6 +48,9 @@ public class Cuenta {
         this.estatus = EstatusCuenta.BLOQUEADA;
     }
 
+    public void desbloquear() {
+    }
+
     public String getNumero() {
         return numero;
     }
