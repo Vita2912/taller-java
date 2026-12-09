@@ -23,6 +23,9 @@ public class Cuenta {
         this.saldo = saldoInicial;
     }
 
+    public void abonar(BigDecimal monto) {
+    }
+
     public String getNumero() {
         return numero;
     }
