@@ -44,6 +44,9 @@ public class Cuenta {
         this.saldo = this.saldo.subtract(monto);
     }
 
+    public void bloquear() {
+    }
+
     public String getNumero() {
         return numero;
     }
