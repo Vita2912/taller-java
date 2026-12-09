@@ -66,4 +66,11 @@ class CuentaTest {
         );
         assertSaldo("100.00");
     }
+
+    @Test
+    @DisplayName("Ciclo 6 (R2): cargar un monto válido reduce el saldo")
+    void cargarReduceSaldo() {
+        cuenta.cargar(new BigDecimal("30.00"));
+        assertSaldo("70.00");
+    }
 }
