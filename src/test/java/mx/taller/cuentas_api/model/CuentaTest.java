@@ -122,4 +122,12 @@ class CuentaTest {
         assertThrows(CuentaBloqueadaException.class, () -> cuenta.abonar(new BigDecimal("25.00")));
         assertSaldo("100.00");
     }
+
+    @Test
+    @DisplayName("Ciclo 13 (R4): una cuenta bloqueada no acepta cargos y no cambia el saldo")
+    void cargarEnCuentaBloqueadaLanzaCuentaBloqueadaException() {
+        cuenta.bloquear();
+        assertThrows(CuentaBloqueadaException.class, () -> cuenta.cargar(new BigDecimal("25.00")));
+        assertSaldo("100.00");
+    }
 }
