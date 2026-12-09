@@ -39,6 +39,9 @@ public class Cuenta {
     }
 
     public void cargar(BigDecimal monto) {
+        if (this.estatus == EstatusCuenta.BLOQUEADA) {
+            throw new CuentaBloqueadaException("La cuenta está bloqueada y no acepta cargos");
+        }
         if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
             throw new MontoInvalidoException("El monto debe ser mayor que cero");
         }
