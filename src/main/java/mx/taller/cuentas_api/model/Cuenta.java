@@ -3,6 +3,7 @@ package mx.taller.cuentas_api.model;
 import java.math.BigDecimal;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
+import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 
 public class Cuenta {
 
@@ -33,6 +34,9 @@ public class Cuenta {
     public void cargar(BigDecimal monto) {
         if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
             throw new MontoInvalidoException("El monto debe ser mayor que cero");
+        }
+        if (this.saldo.compareTo(monto) < 0) {
+            throw new SaldoInsuficienteException("Saldo insuficiente para realizar el cargo");
         }
         this.saldo = this.saldo.subtract(monto);
     }
