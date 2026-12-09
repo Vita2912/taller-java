@@ -1,6 +1,7 @@
 package mx.taller.cuentas_api.model;
 
 import java.math.BigDecimal;
+import mx.taller.cuentas_api.enums.EstatusCuenta;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
@@ -10,6 +11,7 @@ public class Cuenta {
     private final String numero;
     private final String titular;
     private BigDecimal saldo;
+    private EstatusCuenta estatus;
 
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
         if (titular == null || titular.isBlank()) {
@@ -22,6 +24,7 @@ public class Cuenta {
         this.numero = numero;
         this.titular = titular.trim();
         this.saldo = saldoInicial;
+        this.estatus = EstatusCuenta.ACTIVA;
     }
 
     public void abonar(BigDecimal monto) {
@@ -51,5 +54,9 @@ public class Cuenta {
 
     public BigDecimal getSaldo() {
         return saldo;
+    }
+
+    public EstatusCuenta getEstatus() {
+        return estatus;
     }
 }
