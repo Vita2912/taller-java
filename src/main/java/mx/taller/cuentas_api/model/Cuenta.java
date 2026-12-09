@@ -24,6 +24,9 @@ public class Cuenta {
     }
 
     public void abonar(BigDecimal monto) {
+        if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new MontoInvalidoException("El monto debe ser mayor que cero");
+        }
         this.saldo = this.saldo.add(monto);
     }
 
