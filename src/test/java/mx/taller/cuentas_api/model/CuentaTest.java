@@ -3,6 +3,7 @@ package mx.taller.cuentas_api.model;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.math.BigDecimal;
+import mx.taller.cuentas_api.enums.EstatusCuenta;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
@@ -90,5 +91,11 @@ class CuentaTest {
     void cargarMayorAlSaldoLanzaSaldoInsuficienteException() {
         assertThrows(SaldoInsuficienteException.class, () -> cuenta.cargar(new BigDecimal("100.01")));
         assertSaldo("100.00");
+    }
+
+    @Test
+    @DisplayName("Ciclo 9: cuenta nueva nace ACTIVA")
+    void cuentaNuevaNaceActiva() {
+        assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
     }
 }
