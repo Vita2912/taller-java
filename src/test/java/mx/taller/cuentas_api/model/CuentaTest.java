@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.math.BigDecimal;
 import mx.taller.cuentas_api.enums.EstatusCuenta;
+import mx.taller.cuentas_api.exception.CuentaBloqueadaException;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
@@ -112,5 +113,13 @@ class CuentaTest {
         cuenta.bloquear();
         cuenta.desbloquear();
         assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
+    }
+
+    @Test
+    @DisplayName("Ciclo 12 (R4): una cuenta bloqueada no acepta abonos y no cambia el saldo")
+    void abonarEnCuentaBloqueadaLanzaCuentaBloqueadaException() {
+        cuenta.bloquear();
+        assertThrows(CuentaBloqueadaException.class, () -> cuenta.abonar(new BigDecimal("25.00")));
+        assertSaldo("100.00");
     }
 }
