@@ -56,4 +56,14 @@ class CuentaTest {
         cuenta.abonar(new BigDecimal("50.00"));
         assertSaldo("150.00");
     }
+
+    @Test
+    @DisplayName("Ciclo 5 (R2): abonar cero o negativo lanza MontoInvalidoException y no cambia el saldo")
+    void abonarCeroONegativoNoCambiaSaldo() {
+        assertAll(
+            () -> assertThrows(MontoInvalidoException.class, () -> cuenta.abonar(BigDecimal.ZERO)),
+            () -> assertThrows(MontoInvalidoException.class, () -> cuenta.abonar(new BigDecimal("-20.00")))
+        );
+        assertSaldo("100.00");
+    }
 }
