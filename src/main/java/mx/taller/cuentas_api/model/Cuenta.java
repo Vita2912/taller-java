@@ -30,6 +30,10 @@ public class Cuenta {
         this.saldo = this.saldo.add(monto);
     }
 
+    public void cargar(BigDecimal monto) {
+        this.saldo = this.saldo.subtract(monto);
+    }
+
     public String getNumero() {
         return numero;
     }
