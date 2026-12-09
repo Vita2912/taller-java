@@ -2,16 +2,20 @@ package mx.taller.cuentas_api.model;
 
 import java.math.BigDecimal;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
+import mx.taller.cuentas_api.exception.MontoInvalidoException;
 
 public class Cuenta {
 
     private final String numero;
     private final String titular;
-    private final BigDecimal saldo;
+    private BigDecimal saldo;
 
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
         if (titular == null || titular.isBlank()) {
             throw new DatoInvalidoException("El titular es obligatorio");
+        }
+        if (saldoInicial == null || saldoInicial.compareTo(BigDecimal.ZERO) < 0) {
+            throw new MontoInvalidoException("El saldo inicial no puede ser negativo");
         }
 
         this.numero = numero;

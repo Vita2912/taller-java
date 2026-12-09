@@ -23,7 +23,7 @@ class CuentaTest {
     }
 
     @Test
-    @DisplayName("Ciclo 1: Crea una cuenta con número, titular y saldo inicial")
+    @DisplayName("Ciclo 1: Crea una cuenta con número, titular y saldo inicial con principios de cuenta validos")
     void deberiaCrearCuentaConDatosValidos() {
         assertAll(
             () -> assertEquals("1000000000", cuenta.getNumero()),
