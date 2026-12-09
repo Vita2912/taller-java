@@ -24,6 +24,7 @@ public class Cuenta {
     }
 
     public void abonar(BigDecimal monto) {
+        this.saldo = this.saldo.add(monto);
     }
 
     public String getNumero() {
