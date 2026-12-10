@@ -16,9 +16,7 @@ public class Cuenta {
     private EstatusCuenta estatus;
 
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
-        if (titular == null || titular.isBlank()) {
-            throw new DatoInvalidoException("El titular es obligatorio");
-        }
+        validarTitular(titular);
         if (saldoInicial == null || saldoInicial.compareTo(BigDecimal.ZERO) < 0) {
             throw new MontoInvalidoException("El saldo inicial no puede ser negativo");
         }
@@ -30,7 +28,14 @@ public class Cuenta {
     }
 
     public void actualizarTitular(String nuevoTitular) {
+        validarTitular(nuevoTitular);
         this.titular = nuevoTitular.trim();
+    }
+
+    private void validarTitular(String titular) {
+        if (titular == null || titular.isBlank()) {
+            throw new DatoInvalidoException("El titular es obligatorio");
+        }
     }
 
     public void abonar(BigDecimal monto) {
