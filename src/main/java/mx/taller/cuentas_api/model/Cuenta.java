@@ -9,6 +9,7 @@ import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 
 public class Cuenta {
 
+    private Long id;
     private final String numero;
     private final String titular;
     private BigDecimal saldo;
@@ -57,6 +58,14 @@ public class Cuenta {
 
     public void desbloquear() {
         this.estatus = EstatusCuenta.ACTIVA;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getNumero() {
