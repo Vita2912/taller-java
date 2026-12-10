@@ -1,6 +1,7 @@
 package mx.taller.cuentas_api.resource;
 
 import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
@@ -52,5 +53,12 @@ public class CuentaResource {
     public Response actualizarTitular(@PathParam("id") Long id, CuentaRequestDto request) {
         Cuenta actualizada = cuentaService.actualizarTitular(id, request.getTitular());
         return Response.ok(actualizada).build();
+    }
+
+    @DELETE
+    @Path("/{id}")
+    public Response cerrar(@PathParam("id") Long id) {
+        cuentaService.cerrar(id);
+        return Response.noContent().build();
     }
 }
