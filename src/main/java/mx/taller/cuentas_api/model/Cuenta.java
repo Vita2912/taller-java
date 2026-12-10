@@ -30,7 +30,10 @@ public class Cuenta {
     }
 
     public void actualizarTitular(String nuevoTitular) {
-        // Pendiente para el verde del ciclo 14: no cambia el titular aún
+        if (nuevoTitular == null || nuevoTitular.isBlank()) {
+            throw new DatoInvalidoException("El titular es obligatorio");
+        }
+        this.titular = nuevoTitular.trim();
     }
 
     public void abonar(BigDecimal monto) {
