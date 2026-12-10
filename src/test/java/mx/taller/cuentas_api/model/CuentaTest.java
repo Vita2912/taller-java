@@ -130,4 +130,11 @@ class CuentaTest {
         assertThrows(CuentaBloqueadaException.class, () -> cuenta.cargar(new BigDecimal("25.00")));
         assertSaldo("100.00");
     }
+
+    @Test
+    @DisplayName("Ciclo 14: actualizarTitular cambia el titular")
+    void actualizarTitularCambiaElTitular() {
+        cuenta.actualizarTitular("Ana María López");
+        assertEquals("Ana María López", cuenta.getTitular());
+    }
 }
