@@ -1,8 +1,8 @@
-
 package mx.taller.cuentas_api.service.impl;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -89,5 +89,18 @@ class CuentaServiceImplTest {
 
         assertEquals(2, cuentas.size());
         verify(cuentaRepository).findAll();
+    }
+
+    @Test
+    @DisplayName("P5 (R5): actualizarTitular de cuenta inexistente lanza CuentaNoEncontradaException y no guarda")
+    void actualizarTitularCuentaInexistenteLanzaExcepcion() {
+        when(cuentaRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(
+            CuentaNoEncontradaException.class,
+            () -> cuentaService.actualizarTitular(99L, "Ana María López")
+        );
+        verify(cuentaRepository).findById(99L);
+        verify(cuentaRepository, never()).save(any(Cuenta.class));
     }
 }
