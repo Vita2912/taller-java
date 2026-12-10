@@ -3,6 +3,7 @@ package mx.taller.cuentas_api.resource;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
@@ -44,5 +45,12 @@ public class CuentaResource {
         Cuenta creada = cuentaService.abrir(request.getTitular(), request.getSaldoInicial());
         URI location = URI.create("/cuentas/" + creada.getId());
         return Response.created(location).entity(creada).build();
+    }
+
+    @PUT
+    @Path("/{id}")
+    public Response actualizarTitular(@PathParam("id") Long id, CuentaRequestDto request) {
+        Cuenta actualizada = cuentaService.actualizarTitular(id, request.getTitular());
+        return Response.ok(actualizada).build();
     }
 }
