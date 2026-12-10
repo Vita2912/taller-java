@@ -2,6 +2,7 @@ package mx.taller.cuentas_api.service.impl;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -117,5 +118,15 @@ class CuentaServiceImplTest {
         assertEquals("Ana María López", actualizada.getTitular());
         verify(cuentaRepository).findById(1L);
         verify(cuentaRepository).save(cuenta);
+    }
+
+    @Test
+    @DisplayName("P7 (R5): cerrar cuenta inexistente lanza CuentaNoEncontradaException y no invoca deleteById")
+    void cerrarCuentaInexistenteLanzaExcepcion() {
+        when(cuentaRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.cerrar(99L));
+        verify(cuentaRepository).findById(99L);
+        verify(cuentaRepository, never()).deleteById(anyLong());
     }
 }
