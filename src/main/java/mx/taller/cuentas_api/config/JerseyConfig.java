@@ -1,5 +1,6 @@
 package mx.taller.cuentas_api.config;
 
+import mx.taller.cuentas_api.exception.mapper.RecursoNoEncontradoExceptionMapper;
 import mx.taller.cuentas_api.resource.CuentaResource;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.springframework.context.annotation.Bean;
@@ -12,6 +13,7 @@ public class JerseyConfig {
     public ResourceConfig resourceConfig() {
         ResourceConfig config = new ResourceConfig();
         config.register(CuentaResource.class);
+        config.register(RecursoNoEncontradoExceptionMapper.class);
         return config;
     }
 }
