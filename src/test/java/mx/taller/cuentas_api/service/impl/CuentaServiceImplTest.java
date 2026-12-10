@@ -1,3 +1,4 @@
+
 package mx.taller.cuentas_api.service.impl;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -6,7 +7,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
+import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.repository.CuentaRepository;
 import mx.taller.cuentas_api.service.NumeroCuentaService;
@@ -62,5 +65,29 @@ class CuentaServiceImplTest {
 
         assertSame(cuenta, encontrada);
         verify(cuentaRepository).findById(1L);
+    }
+
+    @Test
+    @DisplayName("P3: consultar cuenta inexistente lanza CuentaNoEncontradaException")
+    void consultarCuentaInexistenteLanzaExcepcion() {
+        when(cuentaRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.consultar(99L));
+        verify(cuentaRepository).findById(99L);
+    }
+
+    @Test
+    @DisplayName("P4: listar devuelve las cuentas que da findAll")
+    void listarDevuelveCuentas() {
+        Cuenta c1 = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        c1.setId(1L);
+        Cuenta c2 = new Cuenta("1000000001", "Luis Pérez", new BigDecimal("200.00"));
+        c2.setId(2L);
+        when(cuentaRepository.findAll()).thenReturn(List.of(c1, c2));
+
+        List<Cuenta> cuentas = cuentaService.listar();
+
+        assertEquals(2, cuentas.size());
+        verify(cuentaRepository).findAll();
     }
 }
