@@ -46,7 +46,8 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public void cerrar(Long id) {
-        cuentaRepository.findById(id)
+        Cuenta cuenta = cuentaRepository.findById(id)
                 .orElseThrow(() -> new CuentaNoEncontradaException(id));
+        cuentaRepository.deleteById(cuenta.getId());
     }
 }
