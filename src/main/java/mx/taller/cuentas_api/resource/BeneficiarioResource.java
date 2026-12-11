@@ -13,6 +13,7 @@ import jakarta.ws.rs.core.Response;
 import java.net.URI;
 import java.util.List;
 import mx.taller.cuentas_api.dto.BeneficiarioRequestDto;
+import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.model.Beneficiario;
 import mx.taller.cuentas_api.service.BeneficiarioService;
 import org.springframework.stereotype.Component;
@@ -42,6 +43,9 @@ public class BeneficiarioResource {
 
     @POST
     public Response crear(BeneficiarioRequestDto req) {
+        if (req == null) {
+            throw new DatoInvalidoException("El cuerpo de la petición es obligatorio");
+        }
         Beneficiario creado = beneficiarioService.crear(
                 req.getAlias(), req.getNumeroCuentaDestino());
         return Response.created(URI.create("/beneficiarios/" + creado.getId()))
@@ -52,6 +56,9 @@ public class BeneficiarioResource {
     @PUT
     @Path("/{id}")
     public Response actualizar(@PathParam("id") Long id, BeneficiarioRequestDto req) {
+        if (req == null) {
+            throw new DatoInvalidoException("El cuerpo de la petición es obligatorio");
+        }
         Beneficiario actualizado = beneficiarioService.actualizar(
                 id, req.getAlias(), req.getNumeroCuentaDestino(), req.getActivo());
         return Response.ok(actualizado).build();
